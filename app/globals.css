@@ -1,0 +1,49 @@
+:root { color-scheme: light; --paper: #faf9f6; --ink: #24231f; --muted: #827f77; --line: #e9e6df; --accent: #b45d3e; --accent-dark: #98472d; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+body { font-family: 'DM Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.shell { width: min(100% - 40px, 560px); margin: 0 auto; padding: 58px 0 72px; }
+.restaurant-heading { padding-bottom: 33px; border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 20px; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; }
+.eyebrow-dot { padding: 0 7px; color: #c5c1b7; }
+h1 { margin: 0; font-family: 'Newsreader', Georgia, serif; font-size: clamp(38px, 9vw, 52px); font-weight: 400; letter-spacing: -.045em; line-height: 1.06; }
+.subheading { margin: 11px 0 0; color: var(--muted); font-size: 14px; }
+.rating-summary { display: flex; align-items: baseline; gap: 12px; padding: 31px 0 29px; }
+.average-rating { font-family: 'Newsreader', Georgia, serif; font-size: 76px; font-weight: 400; letter-spacing: -.07em; line-height: .95; }
+.rating-caption { color: var(--muted); font-size: 12px; }
+.review-card { padding: 21px 0; border-bottom: 1px solid var(--line); }
+.latest-review { padding: 20px 22px 22px; border: 1px solid var(--line); border-radius: 5px; background: #fffefa; }
+.latest-review .eyebrow { margin-bottom: 14px; color: var(--accent); }
+.review-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.review-stars { color: var(--accent); font-size: 13px; letter-spacing: .08em; }
+.dim-stars { color: #ded9cf; }
+.review-meta time { color: var(--muted); font-size: 11px; }
+.review-comment { margin: 13px 0 0; font-family: 'Newsreader', Georgia, serif; font-size: 20px; line-height: 1.4; }
+.older-reviews { margin-top: 38px; }
+.older-reviews h2 { margin: 0 0 5px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.review-list .review-card:last-child { border-bottom: 0; }
+.empty-state { padding: 23px 22px; border: 1px solid var(--line); border-radius: 5px; }
+.empty-state .eyebrow { margin-bottom: 10px; color: var(--accent); }
+.empty-state p:last-child { margin: 0; color: #5f5b53; font-family: 'Newsreader', Georgia, serif; font-size: 19px; line-height: 1.45; }
+.page-footer { margin-top: 38px; padding-top: 22px; border-top: 1px solid var(--line); }
+.button-link { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 15px 17px; border: 1px solid var(--accent); border-radius: 4px; color: var(--accent-dark); font-size: 13px; font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
+.button-link:hover { background: var(--accent); color: white; }
+.review-shell { padding-top: 40px; }
+.back-link, .text-link { color: var(--muted); font-size: 12px; text-decoration: none; }
+.back-link:hover, .text-link:hover { color: var(--accent-dark); }
+.form-kicker { margin-top: 58px; margin-bottom: 13px; color: var(--accent); }
+.review-form { margin-top: 42px; }
+.star-field { margin: 0 0 34px; padding: 0; border: 0; }
+.star-field legend, .comment-label { margin-bottom: 12px; color: #5f5b53; font-size: 12px; font-weight: 600; }
+.star-picker { display: flex; gap: 8px; }
+.star-button { width: 43px; height: 43px; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: transparent; color: #c7c2b8; font-size: 22px; cursor: pointer; }
+.star-button:hover, .star-button.selected { border-color: #d9b7a9; color: var(--accent); }
+.comment-label { display: block; }
+textarea { display: block; width: 100%; min-height: 136px; resize: vertical; padding: 14px; border: 1px solid var(--line); border-radius: 4px; outline: none; background: #fffefa; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; }
+textarea:focus { border-color: #c68b75; }
+textarea::placeholder { color: #aaa59b; }
+.submit-button { display: block; width: 100%; margin-top: 20px; padding: 15px; border: 1px solid var(--accent); border-radius: 4px; background: var(--accent); color: white; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.submit-button:disabled { border-color: #dedbd4; background: #dedbd4; color: #8b877f; cursor: not-allowed; }
+.form-error { margin: 14px 0 0; color: #a23d2c; font-size: 13px; }
+@media (max-width: 480px) { .shell { width: min(100% - 36px, 560px); padding-top: 42px; } .review-shell { padding-top: 30px; } .form-kicker { margin-top: 48px; } .average-rating { font-size: 68px; } }
