@@ -6,7 +6,6 @@ if (!connectionString) throw new Error('DATABASE_URL is not configured.');
 const globalForPg = globalThis as unknown as { pgPool?: Pool };
 export const pool = globalForPg.pgPool ?? new Pool({
   connectionString,
-  ssl: { rejectUnauthorized: false },
   max: 5,
 });
 

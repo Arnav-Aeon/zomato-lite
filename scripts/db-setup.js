@@ -16,7 +16,7 @@ function loadEnvFile() {
 async function main() {
   loadEnvFile();
   if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is missing. Add it to .env.local or .env.');
-  const client = new Client({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+  const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
   try {
     await client.query('BEGIN');
