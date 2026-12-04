@@ -31,8 +31,8 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
       <span className="average-rating">{restaurant.averageRating === null ? '—' : restaurant.averageRating.toFixed(1)}</span>
       <span className="rating-caption">{restaurant.totalReviews} {restaurant.totalReviews === 1 ? 'review' : 'reviews'}</span>
     </section>
+    <footer className="page-footer"><Link href={`/review/${id}`} className="button-link">Write a review <span aria-hidden="true">→</span></Link></footer>
     {restaurant.latestReview ? <section aria-label="Latest review"><ReviewCard review={restaurant.latestReview} latest /></section> : <section className="empty-state"><p className="eyebrow">A first for this table</p><p>No reviews yet. Your experience can help someone choose what to order.</p></section>}
     {restaurant.reviews.length > 0 && <section className="older-reviews"><h2>Earlier reviews</h2><div className="review-list">{restaurant.reviews.map((review) => <ReviewCard key={review.id} review={review} />)}</div></section>}
-    <footer className="page-footer"><Link href={`/review/${id}`} className="button-link">Write a review <span aria-hidden="true">→</span></Link></footer>
   </main>;
 }
