@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
 import { pool } from '@/lib/db';
 
-type Context = { params: { id: string } };
+type Context = { params: Promise<{ id: string }> };
 
 export async function GET(_request: Request, { params }: Context) {
-  const id = Number(params.id);
+  const { id: rawId } = await params;
+  const id = Number(rawId);
   if (!Number.isInteger(id) || id < 1) return NextResponse.json({ error: 'Restaurant not found.' }, { status: 404 });
   const restaurantResult = await pool.query('SELECT id, name, cuisine, area FROM restaurants WHERE id = $1', [id]);
   if (restaurantResult.rowCount === 0) return NextResponse.json({ error: 'Restaurant not found.' }, { status: 404 });
