@@ -22,17 +22,23 @@ export default async function RestaurantPage({ params }: { params: Promise<{ id:
   const protocol = requestHeaders.get('x-forwarded-proto') || (host.startsWith('localhost') ? 'http' : 'https');
   const origin = `${protocol}://${host}`;
   const response = await fetch(`${origin}/api/restaurants/${encodeURIComponent(id)}`, { cache: 'no-store' });
-  if (!response.ok) return <main className="shell"><p className="eyebrow">Zomato Lite</p><h1>Restaurant not found</h1><Link href="/restaurant/1" className="text-link">Back to Ludhiana Burrito</Link></main>;
+  if (!response.ok) return <main className="shell"><p className="eyebrow">Restaurant page</p><h1>Restaurant not found</h1><Link href="/restaurant/1" className="text-link">Back to Ludhiana Burrito</Link></main>;
   const restaurant: Restaurant = await response.json();
   return <main className="shell">
-    <header className="restaurant-heading"><p className="eyebrow">Zomato Lite <span className="eyebrow-dot">/</span> Restaurant</p><h1>{restaurant.name}</h1><p className="subheading">{restaurant.cuisine} <span aria-hidden="true">·</span> {restaurant.area}</p></header>
-    <section className="rating-summary" aria-label="Restaurant rating">
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><Link href="/restaurant/1">Home</Link><span>/</span><span>India</span><span>/</span><span>Punjab</span><span>/</span><span>Ludhiana</span><span>/</span><span>{restaurant.area}</span></nav>
+    <header className="restaurant-heading">
+      <div className="restaurant-copy"><p className="eyebrow">RESTAURANT REVIEWS</p><h1>{restaurant.name}</h1><p className="subheading">{restaurant.cuisine} cuisine <span aria-hidden="true">·</span> {restaurant.area}, Ludhiana</p></div>
+      <section className="rating-summary" aria-label="Restaurant rating">
       {/* The frontend prints the average supplied by the API; it does no calculation. */}
-      <span className="average-rating">{restaurant.averageRating === null ? '—' : restaurant.averageRating.toFixed(1)}</span>
-      <span className="rating-caption">{restaurant.totalReviews} {restaurant.totalReviews === 1 ? 'review' : 'reviews'}</span>
-    </section>
-    <footer className="page-footer"><Link href={`/review/${id}`} className="button-link">Write a review <span aria-hidden="true">→</span></Link></footer>
-    {restaurant.latestReview ? <section aria-label="Latest review"><ReviewCard review={restaurant.latestReview} latest /></section> : <section className="empty-state"><p className="eyebrow">A first for this table</p><p>No reviews yet. Your experience can help someone choose what to order.</p></section>}
-    {restaurant.reviews.length > 0 && <section className="older-reviews"><h2>Earlier reviews</h2><div className="review-list">{restaurant.reviews.map((review) => <ReviewCard key={review.id} review={review} />)}</div></section>}
+        <span className="average-rating">{restaurant.averageRating === null ? '—' : restaurant.averageRating.toFixed(1)}</span>
+        <span className="rating-detail"><span className="rating-star" aria-hidden="true">★</span><span className="rating-caption">{restaurant.totalReviews} {restaurant.totalReviews === 1 ? 'review' : 'reviews'}</span></span>
+      </section>
+    </header>
+    <nav className="section-nav" aria-label="Restaurant sections"><a className="section-tab active" href="#overview">Overview</a><a className="section-tab" href="#reviews">Reviews <span className="tab-count">{restaurant.totalReviews}</span></a></nav>
+    <section className="review-toolbar" id="overview"><div><p className="toolbar-title">Reviews that help you choose</p><p className="toolbar-caption">Recent experiences at {restaurant.name}</p></div><Link href={`/review/${id}`} className="button-link"><span className="button-plus" aria-hidden="true">＋</span> Write a review</Link></section>
+    <div className="content-rule" />
+    {restaurant.latestReview ? <section className="reviews-section" id="reviews" aria-label="Reviews"><div className="section-heading"><div><p className="eyebrow">WHAT PEOPLE ARE SAYING</p><h2>Latest review</h2></div><span className="sort-label">Newest first <span aria-hidden="true">⌄</span></span></div><ReviewCard review={restaurant.latestReview} latest />
+      {restaurant.reviews.length > 0 && <div className="older-reviews"><h3>More reviews</h3><div className="review-list">{restaurant.reviews.map((review) => <ReviewCard key={review.id} review={review} />)}</div></div>}
+    </section> : <section className="empty-state" id="reviews"><span className="empty-mark" aria-hidden="true">✦</span><p className="eyebrow">BE THE FIRST TO REVIEW</p><h2>No reviews yet</h2><p>Share how it was at {restaurant.name} and help someone decide what to order.</p><Link href={`/review/${id}`} className="button-link">Write the first review <span aria-hidden="true">→</span></Link></section>}
   </main>;
 }
